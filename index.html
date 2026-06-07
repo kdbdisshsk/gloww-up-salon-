@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlowUp - Ladies Hair Salon & Spa</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        :root {
+            --primary-pink: #ff6b8b;
+            --dark-gold: #d4af37;
+            --dark-bg: #1a1a1a;
+            --light-pink: #fff0f3;
+            --text-color: #333;
+        }
+
+        body {
+            background-color: #fcfcfc;
+            color: var(--text-color);
+        }
+
+        .top-bar {
+            background: var(--dark-bg);
+            color: white;
+            text-align: center;
+            padding: 8px 5%;
+            font-size: 14px;
+        }
+
+        .top-bar a {
+            color: var(--primary-pink);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        header {
+            background: #fff;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary-pink);
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-color);
+            margin-left: 20px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary-pink);
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            background: var(--primary-pink);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1562322140-8baeececf3df?q=80&w=1200') no-repeat center center/cover;
+            height: 65vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            background: var(--primary-pink);
+            color: white;
+            padding: 10px 25px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+            font-size: 14px;
+        }
+
+        .btn:hover {
+            background: #e05271;
+            transform: translateY(-2px);
+        }
+
+        .btn-gold {
+            background: var(--dark-gold);
+            margin-left: 10px;
+        }
+
+        .offers-section {
+            background: var(--light-pink);
+            padding: 40px 5%;
+            text-align: center;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            margin-bottom: 30px;
+        }
+
+        .offers-grid {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .offer-card {
+            background: white;
+            border: 2px dashed var(--primary-pink);
+            padding: 20px;
+            border-radius: 12px;
+            width: 300px;
+        }
+
+        .services-section {
+            padding: 60px 5%;
+            text-align: center;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .service-card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-top: 3px solid var(--primary-pink);
+        }
+
+        .price {
+            font-size: 22px;
+            color: var(--primary-pink);
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .store-section {
+            background: #f9f9f9;
+            padding: 60px 5%;
+            text-align: center;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .admin-panel {
+            background: #222;
+            color: white;
+            padding: 40px 5%;
+            margin-top: 50px;
+        }
+
+        .admin-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            background: #333;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .admin-form input {
+            flex: 1;
+            min-width: 200px;
+            padding: 10px;
+            border-radius: 5px;
+            border: none;
+        }
+
+        .cart-modal {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 350px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            z-index: 2000;
+            padding: 20px;
+            transition: 0.4s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-modal.active {
+            right: 0;
+        }
+
+        .close-cart {
+            align-self: flex-end;
+            cursor: pointer;
+            font-weight: bold;
+            color: red;
+        }
+
+        .cart-items-list {
+            list-style: none;
+            margin-top: 20px;
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        footer {
+            background: var(--dark-bg);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 📞 Helping Number Top Bar -->
+    <div class="top-bar">
+        📞 Need Help? Call Our Support: <a href="tel:+919810649647">+91 9810649647</a> (10 AM - 8 PM)
+    </div>
+
+    <header>
+        <div class="logo">GlowUp Salon</div>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#services">Services</a>
+            <a href="#store">Products</a>
+            <a href="#admin">Dashboard</a>
+        </nav>
+        <div class="cart-icon" onclick="toggleCart()">Cart (<span id="cart-count">0</span>)</div>
+    </header>
+
+    <div class="cart-modal" id="cartModal">
+        <span class="close-cart" onclick="toggleCart()">Close ✕</span>
+        <h2>Your Cart / Bookings</h2>
+        <ul class="cart-items-list" id="cartItems"></ul>
+        <h3>Total: ₹<span id="cart-total">0</span></h3>
+        <button class="btn" style="margin-top: 20px; width: 100%;" onclick="checkoutAlert()">Book Now</button>
+    </div>
+
+    <section class="hero">
+        <h1>Luxury Hair & Beauty Styling</h1>
+        <p>Aapki khoobsurati ko de ek naya nakhra. Premium Salon Experience.</p>
+        <div style="margin-top: 15px;">
+            <a href="#services" class="btn">Book Appointment</a>
+            <a href="#services" class="btn btn-gold">View Menu Card</a>
+        </div>
+    </section>
+
+    <section class="offers-section">
+        <h2 class="section-title">Special Offers & Discounts</h2>
+        <div class="offers-grid" id="offersGrid">
+            <div class="offer-card">
+                <h3>Bridal Hair Combo</h3>
+                <p>Hair Styling + Premium Spa</p>
+                <p class="price" style="font-size: 16px;">Code: BRIDE30</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ✂️ Services Section updated with real menu data -->
+    <section class="services-section" id="services">
+        <h2 class="section-title">Our Premium Women's Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>Female Hair Cut</h3>
+                <p>Professional style transformation tailored for your look.</p>
+                <div class="price">₹349</div>
+                <button class="btn" onclick="addToCart('Female Hair Cut', 349)">Book Now</button>
+            </div>
+            <div class="service-card">
+                <h3>Hair Wash With Blast</h3>
+                <p>Deep refreshing cleanse followed by a quick power dry.</p>
+                <div class="price">₹199</div>
+                <button class="btn" onclick="addToCart('Hair Wash With Blast', 199)">Book Now</button>
+            </div>
+            <div class="service-card">
+                <h3>Root Touchup</h3>
+                <p>Perfect gray coverage to refresh your existing global hair color.</p>
+                <div class="price">₹899</div>
+                <button class="btn" onclick="addToCart('Root Touchup', 899)">Book Now</button>
+            </div>
+            <div class="service-card">
+                <h3>Hair Spa Starting</h3>
+                <p>Intense nourishment and deep therapy for dry, damaged hair.</p>
+                <div class="price">₹999</div>
+                <button class="btn" onclick="addToCart('Hair Spa Starting', 999)">Book Now</button>
+            </div>
+            <div class="service-card">
+                <h3>Rebounding</h3>
+                <p>Get completely straight, ultra-sleek, and glossy professional look.</p>
+                <div class="price">₹4,999</div>
+                <button class="btn" onclick="addToCart('Rebounding', 4999)">Book Now</button>
+            </div>
+            <div class="service-card">
+                <h3>Smoothening</h3>
+                <p>Say goodbye to frizz with a smooth, natural-looking straight hair look.</p>
+                <div class="price">₹3,999</div>
+                <button class="btn" onclick="addToCart('Smoothening', 3999)">Book Now</button>
+            </div>
+            <div class="service-card">
+                <h3>Keratin Treatment</h3>
+                <p>Premium protein infusion for ultra-silky, smooth, and manageable hair.</p>
+                <div class="price">₹3,999</div>
+                <button class="btn" onclick="addToCart('Keratin', 3999)">Book Now</button>
+            </div>
+            <div class="service-card">
+                <h3>Basic Facial</h3>
+                <p>Essential skin cleansing and gentle massage for an instant natural glow.</p>
+                <div class="price">₹1,499</div>
+                <button class="btn" onclick="addToCart('Basic Facial', 1499)">Book Now</button>
+            </div>
+            <div class="service-card">
+                <h3>Basic Pedicure</h3>
+                <p>Relaxing foot soak, scrubbing, and grooming for clean, healthy feet.</p>
+                <div class="price">₹799</div>
+                <button class="btn" onclick="addToCart('Basic Pedicure', 799)">Book Now</button>
+            </div>
+            <div class="service-card">
+                <h3>Basic Manicure</h3>
+                <p>Nail shaping, cuticle care, and hand massage for flawless hands.</p>
+                <div class="price">₹699</div>
+                <button class="btn" onclick="addToCart('Basic Manicure', 699)">Book Now</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="store-section" id="store">
+        <h2 class="section-title">Shop Hair Care Products</h2>
+        <div class="product-grid" id="productGrid">
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?q=80&w=400" class="product-img">
+                <h3>Argan Oil Shampoo</h3>
+                <p>Sulphate-free deep hydration shampoo.</p>
+                <div class="price">₹549</div>
+                <button class="btn" onclick="addToCart('Argan Oil Shampoo', 549)">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="admin-panel" id="admin">
+        <h2 class="section-title" style="color: white; margin-bottom: 5px;">Salon Dashboard (Upload Panel)</h2>
+        <p>Yahan se koi bhi naya product instantly upload karein:</p>
+
+        <form class="admin-form" id="productForm" onsubmit="uploadProduct(event)">
+            <input type="text" id="pName" placeholder="Product Name" required>
+            <input type="text" id="pDesc" placeholder="Brief Description" required>
+            <input type="number" id="pPrice" placeholder="Price (INR)" required>
+            <input type="text" id="pImg" placeholder="Image URL (Optional)">
+            <button type="submit" class="btn" style="background: var(--dark-gold);">Live Upload Product</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 GlowUp Ladies Salon. All Rights Reserved. *T&C Apply.</p>
+    </footer>
+
+    <script>
+        let cart = [];
+        let totalAmount = 0;
+
+        function toggleCart() {
+            document.getElementById('cartModal').classList.toggle('active');
+        }
+
+        function addToCart(name, price) {
+            cart.push({ name, price });
+            updateCartUI();
+            alert(`${name} added successfully!`);
+        }
+
+        function updateCartUI() {
+            document.getElementById('cart-count').innerText = cart.length;
+            const cartList = document.getElementById('cartItems');
+            cartList.innerHTML = '';
+            totalAmount = 0;
+            cart.forEach((item) => {
+                totalAmount += item.price;
+                const li = document.createElement('li');
+                li.className = 'cart-item';
+                li.innerHTML = `<span>${item.name}</span><strong>₹${item.price}</strong>`;
+                cartList.appendChild(li);
+            });
+            document.getElementById('cart-total').innerText = totalAmount;
+        }
+
+        function checkoutAlert() {
+            if (cart.length === 0) return alert("Cart is empty!");
+            alert(`Booking Confirmed! Total amount: ₹${totalAmount}\nOur salon will contact you shortly.`);
+            cart = [];
+            updateCartUI();
+            toggleCart();
+        }
+
+        function uploadProduct(event) {
+            event.preventDefault();
+            const name = document.getElementById('pName').value;
+            const desc = document.getElementById('pDesc').value;
+            const price = document.getElementById('pPrice').value;
+            let img = document.getElementById('pImg').value;
+
+            if (!img) img = "https://images.unsplash.com/photo-1526947425960-945c6e72858f?q=80&w=400";
+
+            const grid = document.getElementById('productGrid');
+            const newProduct = document.createElement('div');
+            newProduct.className = 'product-card';
+            newProduct.innerHTML = `
+                <img src="${img}" class="product-img">
+                <h3>${name}</h3>
+                <p>${desc}</p>
+                <div class="price">₹${price}</div>
+                <button class="btn" onclick="addToCart('${name}', ${price})">Add to Cart</button>
+            `;
+            grid.insertBefore(newProduct, grid.firstChild);
+            document.getElementById('productForm').reset();
+            document.getElementById('store').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+
+</html>
